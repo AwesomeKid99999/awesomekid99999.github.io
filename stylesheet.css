@@ -642,6 +642,176 @@ body.time-page .time-display {
   letter-spacing: 0.03em;
 }
 
+.ball-drop-page {
+  min-height: 100vh;
+}
+
+.ball-drop-page main {
+  text-align: center;
+}
+
+.new-year-countdown {
+  display: grid;
+  width: min(100%, 44rem);
+  box-sizing: border-box;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.25rem auto;
+}
+
+.countdown-unit {
+  min-width: 0;
+  box-sizing: border-box;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  padding: 0.75rem 0.35rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.countdown-unit strong {
+  display: block;
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#simulate-ball-drop {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0.5rem auto 1rem;
+  white-space: normal;
+}
+
+#simulation-status {
+  min-height: 0;
+  margin: 0 auto 0.75rem;
+}
+
+.ball-stage {
+  position: relative;
+  width: min(22rem, 82vw);
+  height: 22rem;
+  margin: 1.5rem auto 0;
+  overflow: hidden;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0)),
+    #171730;
+}
+
+.ball-tower {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.35rem;
+  transform: translateX(-50%);
+  background: #aeb8d3;
+}
+
+.new-year-ball {
+  --ball-progress: 0;
+  position: absolute;
+  left: 50%;
+  top: calc(1.5em + (var(--ball-progress) * 15.5em));
+  width: 6.5em;
+  height: 6.5em;
+  min-height: 0;
+  transform: translateX(-50%);
+  border: 2px solid #fff0a3;
+  border-radius: 50%;
+  background: #f5c842;
+  z-index: 2;
+}
+
+.new-year-year {
+  position: absolute;
+  left: 50%;
+  top: 1.25rem;
+  min-height: 0;
+  z-index: 3;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 1rem #9fb1ff;
+}
+
+.ball-drop-page.celebrating .ball-stage {
+  animation: ball-celebrate 0.8s ease-in-out infinite alternate;
+}
+
+.confetti {
+  position: fixed;
+  top: -10vh;
+  width: 0.7rem;
+  height: 1.2rem;
+  z-index: 20;
+  pointer-events: none;
+  animation: confetti-fall var(--fall-duration) linear forwards;
+}
+
+.new-year-message {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  font-size: clamp(2.5rem, 12vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 1.5rem #ffdd55;
+  pointer-events: none;
+}
+
+@keyframes ball-celebrate {
+  from { box-shadow: 0 0 0.5rem rgba(255, 255, 255, 0.4); }
+  to { box-shadow: 0 0 2.5rem rgba(255, 235, 120, 0.9); }
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--drift), 115vh) rotate(720deg);
+  }
+}
+
+body.high-contrast .countdown-unit,
+body.high-contrast .ball-stage {
+  border-color: var(--hc-fg) !important;
+  background: var(--hc-bg) !important;
+}
+
+body.high-contrast .new-year-message {
+  background: var(--hc-bg) !important;
+  color: var(--hc-fg) !important;
+}
+
+@media (max-width: 420px) {
+  .new-year-countdown {
+    max-width: 24rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 
 
 /* Responsive navbar: improve layout and touch targets on small screens */

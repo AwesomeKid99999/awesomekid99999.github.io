@@ -63,3 +63,5 @@ February 1, 2026 - Hid "Skip to main content" link.
 February 6, 2026 - Added Custom Themes, text outline, and underline links.
 
 February 7, 2026 - Added auto-changing copyright year for footer.
+
+December 25, 2026 - Added the New Year Ball Drop simulation.

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="../stylesheet.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="New Year Ball Drop - AwesomeKid99999's website!">
+  <meta property="og:description" content="A live countdown to the New Year in Times Square.">
+  <meta name="theme-color" content="#00ff00">
+  <title>New Year Ball Drop - AwesomeKid99999's website!</title>
+</head>
+<body class="ball-drop-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <nav class="nav-right">
+    <div class="field"><label for="contrast">High Contrast:</label>
+      <select id="contrast"><option value="off">Off</option><option value="on">On</option></select>
+    </div>
+    <div class="field"><label for="display-colors">Display Colors:</label>
+      <select id="display-colors"><option value="normal">Normal</option><option value="invert-colors">Invert Colors</option><option value="grayscale">Grayscale</option></select>
+    </div>
+    <div class="field"><label for="dyslexia-friendly-font">Dyslexia-Friendly Font:</label>
+      <select id="dyslexia-friendly-font"><option value="disabled">Disabled</option><option value="enabled">Enabled</option></select>
+    </div>
+    <div class="field"><label for="underline-links">Underline Links:</label>
+      <select id="underline-links"><option value="off">Off</option><option value="on">On</option></select>
+    </div>
+    <div class="field"><label for="text-outline">Text Outline:</label>
+      <select id="text-outline"><option value="off">Off</option><option value="on">On</option></select>
+    </div>
+    <div class="field"><label for="theme">Theme:</label>
+      <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="custom">Custom</option></select>
+    </div>
+    <div class="field"><label for="time-format">Time Format:</label>
+      <select id="time-format"><option value="24h">24-Hour</option><option value="12h">12-Hour</option></select>
+    </div>
+    <details class="custom-theme-panel">
+      <summary>Custom Theme</summary>
+      <div class="custom-theme-controls">
+        <div class="field"><label for="custom-gradient-mode">Gradient Mode:</label><select id="custom-gradient-mode"><option value="basic">Basic</option><option value="advanced">Advanced</option></select></div>
+        <div class="field"><label for="custom-gradient-count">Stops:</label><select id="custom-gradient-count"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div class="field"><label for="custom-bg">Background:</label><input type="color" id="custom-bg" value="#ccffcc"></div>
+        <div class="field"><label for="custom-bg-2">Background 2:</label><input type="color" id="custom-bg-2" value="#bbffff"></div>
+        <div class="field"><label for="custom-bg-3">Background 3:</label><input type="color" id="custom-bg-3" value="#bbffbb"></div>
+        <div class="field"><label for="custom-bg-4">Background 4:</label><input type="color" id="custom-bg-4" value="#bbffdd"></div>
+        <div class="field"><label for="custom-bg-5">Background 5:</label><input type="color" id="custom-bg-5" value="#bbddff"></div>
+        <div class="field"><label for="custom-gradient-stops">Stops (advanced):</label><textarea id="custom-gradient-stops" rows="2">#ccffcc, #bbffff, #bbffbb</textarea></div>
+        <div class="field"><label for="custom-text">Text:</label><input type="color" id="custom-text" value="#000000"></div>
+        <div class="field"><label for="custom-link">Links:</label><input type="color" id="custom-link" value="#0077cc"></div>
+        <div class="field"><label for="custom-underline">Underline:</label><input type="color" id="custom-underline" value="#0077cc"></div>
+        <div class="field"><label for="custom-outline">Outline:</label><input type="color" id="custom-outline" value="#000000"></div>
+        <div class="field"><label for="custom-accent">Accent:</label><input type="color" id="custom-accent" value="#00cc00"></div>
+        <div class="field"><label for="custom-gradient">Gradient:</label><input type="checkbox" id="custom-gradient" checked></div>
+        <div class="field"><label for="custom-gradient-angle">Angle:</label><input type="number" id="custom-gradient-angle" value="135" min="0" max="360" step="1"></div>
+        <button type="button" class="button" id="custom-theme-reset">Reset</button>
+        <button type="button" class="button" id="custom-theme-random">Randomize</button>
+      </div>
+    </details>
+    <a href="../tools.html" class="button">Go Back</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>New Year Ball Drop</h1>
+  <p>Countdown to midnight in your local time zone.</p>
+  <p id="target-date"></p>
+  <div class="new-year-countdown" aria-live="polite" aria-atomic="true">
+    <div class="countdown-unit"><strong id="days">00</strong><span>Days</span></div>
+    <div class="countdown-unit"><strong id="hours">00</strong><span>Hours</span></div>
+    <div class="countdown-unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+    <div class="countdown-unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+  </div>
+  <button type="button" class="button" id="simulate-ball-drop">Celebrate New Year Early</button>
+  <p id="simulation-status" aria-live="polite"></p>
+  <div class="ball-stage" aria-label="New Year's Eve ball">
+    <div class="ball-tower"></div>
+    <div class="new-year-ball" id="new-year-ball"></div>
+    <div class="new-year-year" id="new-year-year"></div>
+  </div>
+</main>
+<hr>
+<footer>
+  <p>It's currently <span id="your-time"></span> for you and <span id="my-time"></span> for me.
+    <br>
+    &copy; <span id="copyright-year">2026</span> AwesomeKid99999 (Andy Quach). All rights reserved. Last updated: <span id="last-updated-since"></span> (your local date/time)<br>
+    This website was built <span id="under-construction-since">______</span>.
+  </p>
+</footer>
+<script src="../time.js"></script>
+<script src="../accessibilitySettings.js"></script>
+<script src="new-year.js"></script>
+</body>
+</html>

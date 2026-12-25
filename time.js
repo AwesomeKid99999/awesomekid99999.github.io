@@ -320,6 +320,8 @@
     return new Date(est);
   }
 
+  window.getAdjustedNow = getAdjustedNow;
+
   function formatRelative(thenMs) {
     const nowMs = getAdjustedNow().getTime(); // fixed: use ms number
     const diffSec = Math.floor((nowMs - thenMs) / 1000);
